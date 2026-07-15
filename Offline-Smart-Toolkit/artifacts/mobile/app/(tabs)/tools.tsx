@@ -11,10 +11,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
+import { useRouter } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
 import { useDrawer } from '@/context/DrawerContext';
 import { useApp } from '@/context/AppContext';
 import { useTheme } from '@/context/ThemeContext';
+
+const CATEGORY_ROUTES: Record<string, string> = {
+  photo: '/photo-tools',
+};
 
 export default function ToolsScreen() {
   const colors = useColors();
@@ -22,6 +27,7 @@ export default function ToolsScreen() {
   const { openDrawer } = useDrawer();
   const { categories } = useApp();
   const { isDark } = useTheme();
+  const router = useRouter();
 
   const topPadding = Platform.OS === 'web' ? 67 : insets.top;
   const bottomPadding = Platform.OS === 'web' ? 34 : insets.bottom;
@@ -65,7 +71,14 @@ export default function ToolsScreen() {
           { paddingBottom: bottomPadding + 16 },
         ]}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.categoryCard} activeOpacity={0.85}>
+          <TouchableOpacity
+            style={styles.categoryCard}
+            activeOpacity={0.85}
+            onPress={() => {
+              const route = CATEGORY_ROUTES[item.id];
+              if (route) router.push(route as any);
+            }}
+          >
             <LinearGradient
               colors={item.gradient}
               start={{ x: 0, y: 0 }}
