@@ -1,0 +1,57 @@
+name: csc_smart_toolkit
+description: CSC Smart Toolkit - Complete Offline Toolkit for CSC & Cyber Cafe
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  provider: ^6.1.2
+
+  # Database
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+
+  # Image Processing (fully offline)
+  image: ^4.2.0
+  image_picker: ^1.1.2
+
+  # File System
+  path_provider: ^2.1.4
+
+  # Storage
+  shared_preferences: ^2.3.1
+
+  # Permissions
+  permission_handler: ^11.3.1
+
+  # Archive (ZIP for batch)
+  archive: ^3.6.1
+
+  # PDF generation
+  pdf: ^3.11.0
+  printing: ^5.13.1
+
+  # Color picker
+  flutter_colorpicker: ^1.1.0
+
+  # Open files / share
+  open_filex: ^4.3.4
+
+  # Cupertino Icons
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

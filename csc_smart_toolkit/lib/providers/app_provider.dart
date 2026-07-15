@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import '../models/tool_model.dart';
+import '../models/recent_file_model.dart';
+import '../services/database_service.dart';
+import '../utils/app_colors.dart';
+import '../utils/app_constants.dart';
+
+class AppProvider extends ChangeNotifier {
+  List<RecentFileModel> _recentFiles = [];
+  List<String> _favoriteIds = [];
+  bool _loading = true;
+
+  List<RecentFileModel> get recentFiles => _recentFiles;
+  List<String> get favoriteIds => _favoriteIds;
+  bool get loading => _loading;
+
+  // ── All Tools ──────────────────────────────────────────────────────────────
+  static final List<ToolModel> allTools = [
+    // Photo Tools
+    ToolModel(id: 'bg-remove',    name: 'Background Remove', category: 'Photo Tools', icon: Icons.auto_fix_high,           color: kGreen,   description: 'Remove background from photos', route: AppConstants.routeBgRemove),
+    ToolModel(id: 'passport',     name: 'Passport Photo',    category: 'Photo Tools', icon: Icons.portrait,                color: kBlue,    description: 'Create passport size photos',   route: AppConstants.routePassport),
+    ToolModel(id: 'photo-resize', name: 'Photo Resize',      category: 'Photo Tools', icon: Icons.photo_size_select_large, color: kCyan,    description: 'Resize images to any size',     route: AppConstants.routeResize),
+    ToolModel(id: 'photo-crop',   name: 'Photo Crop',        category: 'Photo Tools', icon: Icons.crop,                   color: kAmber,   description: 'Crop images freely',            route: AppConstants.routeCrop),
+    ToolModel(id: 'compress',     name: 'Photo Compress',    category: 'Photo Tools', icon: Icons.compress,               color: kOrange,  description: 'Compress photo file size',      route: AppConstants.routeCompress),
+    ToolModel(id: 'enhance',      name: 'Photo Enhance',     category: 'Photo Tools', icon: Icons.auto_awesome,           color: kPurple,  description: 'Enhance brightness & contrast', route: AppConstants.routeEnhance),
+    ToolModel(id: 'rotate-flip',  name: 'Rotate & Flip',     category: 'Photo Tools', icon: Icons.rotate_right,           color: kIndigo,  description: 'Rotate and flip images',        route: AppConstants.routeRotateFlip),
+    ToolModel(id: 'mirror',       name: 'Mirror Tool',       category: 'Photo Tools', icon: Icons.flip,                   color: kSlate,   description: 'Mirror images horizontally/vertically', route: AppConstants.routeMirror),
+    ToolModel(id: 'converter',    name: 'Image Converter',   category: 'Photo Tools', icon: Icons.transform,              color: kPink,    description: 'Convert image formats',         route: AppConstants.routeConverter),
+    ToolModel(id: 'watermark',    name: 'Watermark Tool',    category: 'Photo Tools', icon: Icons.branding_watermark,     color: kGreen,   description: 'Add watermarks to images',      route: AppConstants.routeWatermark),
+    ToolModel(id: 'batch-resize', name: 'Batch Resize',      category: 'Photo Tools', icon: Icons.photo_library,          color: kBlue,    description: 'Resize multiple images',        route: AppConstants.routeBatchResize),
+    ToolModel(id: 'face-center',  name: 'Face Center Tool',  category: 'Photo Tools', icon: Icons.face,                   color: kCyan,    description: 'Auto-center face in photo',     route: AppConstants.routeFaceCenter),
+    ToolModel(id: 'white-bg',     name: 'White Background',  category: 'Photo Tools', icon: Icons.crop_square,            color: kSlate,   description: 'Add white background',          route: AppConstants.routeWhiteBg),
+    ToolModel(id: 'blue-bg',      name: 'Blue Background',   category: 'Photo Tools', icon: Icons.rectangle,              color: kBlue,    description: 'Add blue background',           route: AppConstants.routeBlueBg),
+    ToolModel(id: 'red-bg',       name: 'Red Background',    category: 'Photo Tools', icon: Icons.rectangle,              color: kRed,     description: 'Add red background',            route: AppConstants.routeRedBg),
+    ToolModel(id: 'transparent',  name: 'Transparent PNG',   category: 'Photo Tools', icon: Icons.image_not_supported,    color: kPurple,  description: 'Export as transparent PNG',     route: AppConstants.routeTransparent),
+    // PDF Tools
+    ToolModel(id: 'pdf-merge',    name: 'PDF Merge',         category: 'PDF Tools', icon: Icons.merge_type,             color: kRed,     description: 'Merge multiple PDFs',  route: '/pdf/merge'),
+    ToolModel(id: 'pdf-compress', name: 'PDF Compress',      category: 'PDF Tools', icon: Icons.compress,               color: kAmber,   description: 'Compress PDF files',   route: '/pdf/compress'),
+    ToolModel(id: 'pdf-split',    name: 'PDF Split',         category: 'PDF Tools', icon: Icons.content_cut,            color: kOrange,  description: 'Split PDF pages',      route: '/pdf/split'),
+    // QR & Barcode
+    ToolModel(id: 'qr-gen',       name: 'QR Generator',     category: 'QR & Barcode', icon: Icons.qr_code,              color: kPurple,  description: 'Generate QR codes',    route: '/qr/generate'),
+    ToolModel(id: 'barcode-gen',  name: 'Barcode Generator', category: 'QR & Barcode', icon: Icons.barcode_reader,       color: kIndigoDk, description: 'Generate barcodes',   route: '/qr/barcode'),
+    // Signature
+    ToolModel(id: 'signature',    name: 'Signature Tool',    category: 'Signature Tools', icon: Icons.draw,              color: kPink,    description: 'Create digital signatures', route: '/signature'),
+    // Aadhaar
+    ToolModel(id: 'aadhaar',      name: 'Aadhaar Tools',    category: 'Aadhaar Tools', icon: Icons.credit_card,          color: kOrange,  description: 'Aadhaar document tools',   route: '/aadhaar'),
+    // PAN
+    ToolModel(id: 'pan',          name: 'PAN Tools',         category: 'PAN Tools', icon: Icons.payment,                 color: kCyan,    description: 'PAN card tools',           route: '/pan'),
+    // Print
+    ToolModel(id: 'print',        name: 'Print Tools',       category: 'Print Tools', icon: Icons.print,                 color: kIndigo,  description: 'Printing utilities',       route: '/print'),
+    // Utilities
+    ToolModel(id: 'calculator',   name: 'Calculator',        category: 'Utilities', icon: Icons.calculate,               color: kSlate,   description: 'Basic calculator',         route: '/util/calc'),
+    ToolModel(id: 'unit-conv',    name: 'Unit Converter',    category: 'Utilities', icon: Icons.swap_horiz,              color: kSlateDk, description: 'Convert units',            route: '/util/units'),
+  ];
+
+  // ── All Categories ──────────────────────────────────────────────────────────
+  static final List<CategoryModel> allCategories = [
+    CategoryModel(id: 'photo',     name: 'Photo Tools',      icon: Icons.photo_library,          color: kGreen,  gradient: [kGreen, kGreenDk],   count: 16, route: AppConstants.routePhotoTools),
+    CategoryModel(id: 'aadhaar',   name: 'Aadhaar Tools',    icon: Icons.credit_card,            color: kOrange, gradient: [kOrange, kOrangeDk],  count: 3,  route: '/aadhaar'),
+    CategoryModel(id: 'pan',       name: 'PAN Tools',        icon: Icons.payment,                color: kCyan,   gradient: [kCyan, kCyanDk],     count: 3,  route: '/pan'),
+    CategoryModel(id: 'pdf',       name: 'PDF Tools',        icon: Icons.picture_as_pdf,         color: kRed,    gradient: [kRed, kRedDk],       count: 6,  route: '/pdf'),
+    CategoryModel(id: 'qr',        name: 'QR & Barcode',     icon: Icons.qr_code_scanner,        color: kPurple, gradient: [kPurple, kPurpleDk], count: 4,  route: '/qr'),
+    CategoryModel(id: 'signature', name: 'Signature Tools',  icon: Icons.draw,                   color: kPink,   gradient: [kPink, kPinkDk],     count: 2,  route: '/signature'),
+    CategoryModel(id: 'print',     name: 'Print Tools',      icon: Icons.print,                  color: kIndigo, gradient: [kIndigo, kIndigoDk], count: 3,  route: '/print'),
+    CategoryModel(id: 'utilities', name: 'Utilities',        icon: Icons.build,                  color: kSlate,  gradient: [kSlate, kSlateDk],   count: 7,  route: '/utilities'),
+  ];
+
+  AppProvider() {
+    _init();
+  }
+
+  Future<void> _init() async {
+    _loading = true;
+    await Future.wait([
+      _loadFavorites(),
+      _loadRecent(),
+    ]);
+    _loading = false;
+    notifyListeners();
+  }
+
+  Future<void> _loadFavorites() async {
+    _favoriteIds = await DatabaseService.instance.getFavoriteIds();
+  }
+
+  Future<void> _loadRecent() async {
+    _recentFiles = await DatabaseService.instance.getRecentFiles();
+  }
+
+  bool isFavorite(String toolId) => _favoriteIds.contains(toolId);
+
+  Future<void> toggleFavorite(String toolId) async {
+    if (_favoriteIds.contains(toolId)) {
+      _favoriteIds.remove(toolId);
+      await DatabaseService.instance.removeFavorite(toolId);
+    } else {
+      _favoriteIds.add(toolId);
+      await DatabaseService.instance.addFavorite(toolId);
+    }
+    notifyListeners();
+  }
+
+  Future<void> addRecentFile(RecentFileModel file) async {
+    await DatabaseService.instance.addRecentFile(file);
+    _recentFiles = await DatabaseService.instance.getRecentFiles();
+    notifyListeners();
+  }
+
+  Future<void> clearRecent() async {
+    await DatabaseService.instance.clearRecentFiles();
+    _recentFiles = [];
+    notifyListeners();
+  }
+
+  List<ToolModel> get favoriteTools =>
+      allTools.where((t) => _favoriteIds.contains(t.id)).toList();
+
+  List<ToolModel> toolsForCategory(String categoryId) =>
+      allTools.where((t) => t.category == allCategories.firstWhere((c) => c.id == categoryId).name).toList();
+
+  Map<String, int> get stats => {
+    'totalTools': allTools.length,
+    'recentFiles': _recentFiles.length,
+    'favorites': _favoriteIds.length,
+  };
+
+  List<ToolModel> search(String query) {
+    if (query.isEmpty) return [];
+    final q = query.toLowerCase();
+    return allTools.where((t) =>
+        t.name.toLowerCase().contains(q) ||
+        t.category.toLowerCase().contains(q) ||
+        t.description.toLowerCase().contains(q)).toList();
+  }
+}
