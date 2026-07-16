@@ -27,7 +27,7 @@ class AppTheme {
       surfaceTintColor: Colors.transparent,
     ),
     dividerColor: kLightBorder,
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: kLightCard,
       elevation: 0,
       shape: RoundedRectangleBorder(
@@ -74,7 +74,7 @@ class AppTheme {
       surfaceTintColor: Colors.transparent,
     ),
     dividerColor: kDarkBorder,
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: kDarkCard,
       elevation: 0,
       shape: RoundedRectangleBorder(

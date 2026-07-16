@@ -130,7 +130,7 @@ class ModelManager {
         ..setInterOpNumThreads(1)
         ..setIntraOpNumThreads(2)
         ..setSessionGraphOptimizationLevel(
-            GraphOptimizationLevel.ortEnableExtendedOptimizations);
+            GraphOptimizationLevel.ortEnableExtended);
 
       final session = OrtSession.fromBuffer(bytes, opts);
       _sessions[model] = session;

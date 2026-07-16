@@ -151,7 +151,7 @@ class _BulkWatermarkScreenState extends State<BulkWatermarkScreen> {
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c.primary)),
         ]),
         SliderTheme(
-          data: SliderThemeData(trackHeight: 4, thumbRadius: 10, activeTrackColor: c.primary,
+          data: SliderThemeData(trackHeight: 4, thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10), activeTrackColor: c.primary,
               inactiveTrackColor: c.border, thumbColor: c.primary),
           child: Slider(min: 0.1, max: 1, divisions: 18, value: _opacity,
               onChanged: (v) => setState(() => _opacity = v)),
@@ -166,7 +166,7 @@ class _BulkWatermarkScreenState extends State<BulkWatermarkScreen> {
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c.primary)),
         ]),
         SliderTheme(
-          data: SliderThemeData(trackHeight: 4, thumbRadius: 10, activeTrackColor: c.primary,
+          data: SliderThemeData(trackHeight: 4, thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10), activeTrackColor: c.primary,
               inactiveTrackColor: c.border, thumbColor: c.primary),
           child: Slider(min: -90, max: 90, divisions: 36, value: _rotation,
               onChanged: (v) => setState(() => _rotation = v)),

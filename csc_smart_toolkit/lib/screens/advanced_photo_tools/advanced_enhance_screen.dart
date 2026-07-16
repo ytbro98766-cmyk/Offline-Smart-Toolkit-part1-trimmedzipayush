@@ -236,7 +236,7 @@ class _ParamSlider extends StatelessWidget {
             SliderTheme(
               data: SliderThemeData(
                 trackHeight: 3,
-                thumbRadius: 8,
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
                 activeTrackColor: config.color,
                 inactiveTrackColor: config.color.withOpacity(0.2),
                 thumbColor: config.color,

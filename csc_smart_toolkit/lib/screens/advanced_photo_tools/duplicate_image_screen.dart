@@ -105,7 +105,6 @@ class _DuplicateImageScreenState extends State<DuplicateImageScreen> {
       processing: _scanning,
       hasResult: _toDelete.isNotEmpty,
       errorMessage: _error,
-      processLabel: 'Scan for Duplicates',
       children: [
         // Add images
         GestureDetector(
