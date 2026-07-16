@@ -33,6 +33,17 @@ class AppProvider extends ChangeNotifier {
     ToolModel(id: 'blue-bg',      name: 'Blue Background',   category: 'Photo Tools', icon: Icons.rectangle,              color: kBlue,    description: 'Add blue background',           route: AppConstants.routeBlueBg),
     ToolModel(id: 'red-bg',       name: 'Red Background',    category: 'Photo Tools', icon: Icons.rectangle,              color: kRed,     description: 'Add red background',            route: AppConstants.routeRedBg),
     ToolModel(id: 'transparent',  name: 'Transparent PNG',   category: 'Photo Tools', icon: Icons.image_not_supported,    color: kPurple,  description: 'Export as transparent PNG',     route: AppConstants.routeTransparent),
+    // Advanced Photo Tools — 10
+    ToolModel(id: 'adv-enhance',  name: 'Advanced Enhance',    category: 'Advanced Photo Tools', icon: Icons.auto_awesome,            color: kPurple,  description: 'AI-ready enhancement with 15 controls', route: AppConstants.routeAdvancedEnhance),
+    ToolModel(id: 'batch-proc',   name: 'Batch Processing',    category: 'Advanced Photo Tools', icon: Icons.photo_library,           color: kBlue,    description: 'Process multiple images in a queue',    route: AppConstants.routeBatchProcessing),
+    ToolModel(id: 'smart-face',   name: 'Smart Face Center',   category: 'Advanced Photo Tools', icon: Icons.face_retouching_natural, color: kGreen,   description: 'Auto-detect & align for passport/visa', route: AppConstants.routeSmartFaceCenter),
+    ToolModel(id: 'smart-bg',     name: 'Smart Background',    category: 'Advanced Photo Tools', icon: Icons.layers,                  color: kCyan,    description: 'Solid, gradient, blur & custom BG',     route: AppConstants.routeSmartBackground),
+    ToolModel(id: 'img-metadata', name: 'Metadata Tool',       category: 'Advanced Photo Tools', icon: Icons.info_outline,            color: kAmber,   description: 'View, remove & export EXIF metadata',   route: AppConstants.routeMetadata),
+    ToolModel(id: 'dpi-tool',     name: 'DPI Converter',       category: 'Advanced Photo Tools', icon: Icons.print,                   color: kRed,     description: 'Convert for print: 72–600 DPI',         route: AppConstants.routeDpiTool),
+    ToolModel(id: 'bulk-wm',      name: 'Bulk Watermark',      category: 'Advanced Photo Tools', icon: Icons.branding_watermark,      color: kOrange,  description: 'Batch watermark with ZIP export',       route: AppConstants.routeBulkWatermark),
+    ToolModel(id: 'img-compare',  name: 'Image Comparison',    category: 'Advanced Photo Tools', icon: Icons.compare,                 color: kIndigo,  description: 'Slider before/after comparison',        route: AppConstants.routeImageComparison),
+    ToolModel(id: 'dup-finder',   name: 'Duplicate Finder',    category: 'Advanced Photo Tools', icon: Icons.content_copy,            color: kPink,    description: 'Detect & remove duplicate images',      route: AppConstants.routeDuplicateFinder),
+    ToolModel(id: 'img-info',     name: 'Image Information',   category: 'Advanced Photo Tools', icon: Icons.image_search,            color: kSlate,   description: 'Full technical details of any image',   route: AppConstants.routeImageInfo),
     // PDF Tools
     ToolModel(id: 'pdf-merge',    name: 'PDF Merge',         category: 'PDF Tools', icon: Icons.merge_type,             color: kRed,     description: 'Merge multiple PDFs',  route: '/pdf/merge'),
     ToolModel(id: 'pdf-compress', name: 'PDF Compress',      category: 'PDF Tools', icon: Icons.compress,               color: kAmber,   description: 'Compress PDF files',   route: '/pdf/compress'),
@@ -55,7 +66,8 @@ class AppProvider extends ChangeNotifier {
 
   // ── All Categories ──────────────────────────────────────────────────────────
   static final List<CategoryModel> allCategories = [
-    CategoryModel(id: 'photo',     name: 'Photo Tools',      icon: Icons.photo_library,          color: kGreen,  gradient: [kGreen, kGreenDk],   count: 16, route: AppConstants.routePhotoTools),
+    CategoryModel(id: 'photo',     name: 'Photo Tools',          icon: Icons.photo_library,          color: kGreen,  gradient: [kGreen, kGreenDk],     count: 16, route: AppConstants.routePhotoTools),
+    CategoryModel(id: 'advanced',  name: 'Advanced Photo Tools', icon: Icons.auto_awesome,           color: kPurple, gradient: [kPurple, kPurpleDk],   count: 10, route: AppConstants.routeAdvancedPhotoTools),
     CategoryModel(id: 'aadhaar',   name: 'Aadhaar Tools',    icon: Icons.credit_card,            color: kOrange, gradient: [kOrange, kOrangeDk],  count: 3,  route: '/aadhaar'),
     CategoryModel(id: 'pan',       name: 'PAN Tools',        icon: Icons.payment,                color: kCyan,   gradient: [kCyan, kCyanDk],     count: 3,  route: '/pan'),
     CategoryModel(id: 'pdf',       name: 'PDF Tools',        icon: Icons.picture_as_pdf,         color: kRed,    gradient: [kRed, kRedDk],       count: 6,  route: '/pdf'),

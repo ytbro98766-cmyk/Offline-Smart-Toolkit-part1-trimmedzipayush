@@ -60,4 +60,23 @@ class AppConstants {
   static const String routeBlueBg       = '/photo-tools/blue-bg';
   static const String routeRedBg        = '/photo-tools/red-bg';
   static const String routeTransparent  = '/photo-tools/transparent-png';
+
+  // Advanced Photo Tools
+  static const String routeAdvancedPhotoTools  = '/advanced-photo-tools';
+  static const String routeAdvancedEnhance     = '/advanced/enhance';
+  static const String routeBatchProcessing     = '/advanced/batch';
+  static const String routeSmartFaceCenter     = '/advanced/face-center';
+  static const String routeSmartBackground     = '/advanced/background';
+  static const String routeMetadata            = '/advanced/metadata';
+  static const String routeDpiTool             = '/advanced/dpi';
+  static const String routeBulkWatermark       = '/advanced/bulk-watermark';
+  static const String routeImageComparison     = '/advanced/comparison';
+  static const String routeDuplicateFinder     = '/advanced/duplicates';
+  static const String routeImageInfo           = '/advanced/info';
+
+  // Default settings
+  static const int    defaultDpi               = 300;
+  static const String defaultOutputFormat      = 'jpg';
+  static const String defaultBgColor           = 'white';
+  static const String outputFolder             = 'CSC Toolkit';
 }

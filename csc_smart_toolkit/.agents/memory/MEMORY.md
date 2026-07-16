@@ -1,0 +1,4 @@
+- [Advanced Photo Tools module](advanced-photo-tools.md) — 11 screens (home + 10 tools) added under /advanced; uses AdvancedImageService, all offline via image package + compute()
+- [ImageUploadWidget API](widget-apis.md) — onImageSelected takes File (not String); currentImage is File?; label is String?
+- [ImageProcessingService method names](widget-apis.md) — resize(), compress(), convertFormat(), makePassportPhoto(); all return String? (nullable); makePassportPhoto takes named widthPx/heightPx
+- [Flutter project structure](flutter-project.md) — two parallel projects: Offline-Smart-Toolkit/ (Expo preview on port 5000) and csc_smart_toolkit/ (Flutter APK target)

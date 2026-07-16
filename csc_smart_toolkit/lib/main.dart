@@ -33,6 +33,19 @@ import 'screens/photo_tools/blue_background_screen.dart';
 import 'screens/photo_tools/red_background_screen.dart';
 import 'screens/photo_tools/transparent_png_screen.dart';
 
+// Screens — advanced photo tools
+import 'screens/advanced_photo_tools/advanced_photo_tools_screen.dart';
+import 'screens/advanced_photo_tools/advanced_enhance_screen.dart';
+import 'screens/advanced_photo_tools/batch_processing_screen.dart';
+import 'screens/advanced_photo_tools/smart_face_center_screen.dart';
+import 'screens/advanced_photo_tools/smart_background_screen.dart';
+import 'screens/advanced_photo_tools/metadata_screen.dart';
+import 'screens/advanced_photo_tools/dpi_tool_screen.dart';
+import 'screens/advanced_photo_tools/bulk_watermark_screen.dart';
+import 'screens/advanced_photo_tools/image_comparison_screen.dart';
+import 'screens/advanced_photo_tools/duplicate_image_screen.dart';
+import 'screens/advanced_photo_tools/image_information_screen.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([
@@ -66,13 +79,15 @@ class CscSmartToolkitApp extends StatelessWidget {
       themeMode: themeProvider.themeMode,
       initialRoute: AppConstants.routeSplash,
       routes: {
+        // ── Core ──────────────────────────────────────────────────────────
         AppConstants.routeSplash:      (_) => const SplashScreen(),
         AppConstants.routeDashboard:   (_) => const DashboardScreen(),
         AppConstants.routeTools:       (_) => const ToolsScreen(),
         AppConstants.routeFavorites:   (_) => const FavoritesScreen(),
         AppConstants.routeRecent:      (_) => const RecentScreen(),
         AppConstants.routeSettings:    (_) => const SettingsScreen(),
-        // Photo Tools
+
+        // ── Photo Tools ───────────────────────────────────────────────────
         AppConstants.routePhotoTools:  (_) => const PhotoToolsScreen(),
         AppConstants.routeBgRemove:    (_) => const BackgroundRemoveScreen(),
         AppConstants.routePassport:    (_) => const PassportPhotoScreen(),
@@ -90,6 +105,19 @@ class CscSmartToolkitApp extends StatelessWidget {
         AppConstants.routeBlueBg:      (_) => const BlueBackgroundScreen(),
         AppConstants.routeRedBg:       (_) => const RedBackgroundScreen(),
         AppConstants.routeTransparent: (_) => const TransparentPngScreen(),
+
+        // ── Advanced Photo Tools ──────────────────────────────────────────
+        AppConstants.routeAdvancedPhotoTools: (_) => const AdvancedPhotoToolsScreen(),
+        AppConstants.routeAdvancedEnhance:    (_) => const AdvancedEnhanceScreen(),
+        AppConstants.routeBatchProcessing:    (_) => const BatchProcessingScreen(),
+        AppConstants.routeSmartFaceCenter:    (_) => const SmartFaceCenterScreen(),
+        AppConstants.routeSmartBackground:    (_) => const SmartBackgroundScreen(),
+        AppConstants.routeMetadata:           (_) => const MetadataScreen(),
+        AppConstants.routeDpiTool:            (_) => const DpiToolScreen(),
+        AppConstants.routeBulkWatermark:      (_) => const BulkWatermarkScreen(),
+        AppConstants.routeImageComparison:    (_) => const ImageComparisonScreen(),
+        AppConstants.routeDuplicateFinder:    (_) => const DuplicateImageScreen(),
+        AppConstants.routeImageInfo:          (_) => const ImageInformationScreen(),
       },
     );
   }
