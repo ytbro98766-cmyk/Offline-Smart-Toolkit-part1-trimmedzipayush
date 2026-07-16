@@ -46,10 +46,20 @@ class AppProvider extends ChangeNotifier {
     ToolModel(id: 'img-compare',  name: 'Image Comparison',    category: 'Advanced Photo Tools', icon: Icons.compare,                 color: kIndigo,  description: 'Slider before/after comparison',        route: AppConstants.routeImageComparison),
     ToolModel(id: 'dup-finder',   name: 'Duplicate Finder',    category: 'Advanced Photo Tools', icon: Icons.content_copy,            color: kPink,    description: 'Detect & remove duplicate images',      route: AppConstants.routeDuplicateFinder),
     ToolModel(id: 'img-info',     name: 'Image Information',   category: 'Advanced Photo Tools', icon: Icons.image_search,            color: kSlate,   description: 'Full technical details of any image',   route: AppConstants.routeImageInfo),
-    // PDF Tools (individual routes redirect to category screen until implemented)
-    ToolModel(id: 'pdf-merge',    name: 'PDF Merge',         category: 'PDF Tools', icon: Icons.merge_type,             color: kRed,     description: 'Merge multiple PDFs',  route: AppConstants.routePdfTools),
-    ToolModel(id: 'pdf-compress', name: 'PDF Compress',      category: 'PDF Tools', icon: Icons.compress,               color: kAmber,   description: 'Compress PDF files',   route: AppConstants.routePdfTools),
-    ToolModel(id: 'pdf-split',    name: 'PDF Split',         category: 'PDF Tools', icon: Icons.content_cut,            color: kOrange,  description: 'Split PDF pages',      route: AppConstants.routePdfTools),
+    // PDF Tools — individual fully-implemented screens
+    ToolModel(id: 'pdf-merge',    name: 'PDF Merge',         category: 'PDF Tools', icon: Icons.merge_type,             color: kRed,     description: 'Combine multiple PDFs into one',          route: AppConstants.routePdfMerge),
+    ToolModel(id: 'pdf-split',    name: 'PDF Split',         category: 'PDF Tools', icon: Icons.content_cut,            color: kAmber,   description: 'Split PDF into smaller files',            route: AppConstants.routePdfSplit),
+    ToolModel(id: 'pdf-compress', name: 'PDF Compress',      category: 'PDF Tools', icon: Icons.compress,               color: kOrange,  description: 'Reduce PDF file size offline',            route: AppConstants.routePdfCompress),
+    ToolModel(id: 'pdf-rotate',   name: 'PDF Rotate',        category: 'PDF Tools', icon: Icons.rotate_right,           color: kBlue,    description: 'Rotate all pages 90°/180°/270°',         route: AppConstants.routePdfRotate),
+    ToolModel(id: 'pdf-extract',  name: 'Extract Pages',     category: 'PDF Tools', icon: Icons.file_copy_outlined,     color: kGreen,   description: 'Export selected pages as new PDF',        route: AppConstants.routePdfExtract),
+    ToolModel(id: 'pdf-delete',   name: 'Delete Pages',      category: 'PDF Tools', icon: Icons.delete_outline,         color: kPink,    description: 'Remove pages and save new PDF',           route: AppConstants.routePdfDeletePages),
+    ToolModel(id: 'img-to-pdf',   name: 'Image to PDF',      category: 'PDF Tools', icon: Icons.image,                  color: kCyan,    description: 'Convert JPG/PNG/WEBP to PDF',             route: AppConstants.routeImageToPdf),
+    ToolModel(id: 'pdf-to-img',   name: 'PDF to Image',      category: 'PDF Tools', icon: Icons.photo_library,          color: kPurple,  description: 'Export PDF pages as PNG or JPG',          route: AppConstants.routePdfToImage),
+    ToolModel(id: 'pdf-info',     name: 'PDF Information',   category: 'PDF Tools', icon: Icons.info_outline_rounded,   color: kIndigo,  description: 'View page count, size & dimensions',      route: AppConstants.routePdfInfo),
+    // Print Tools
+    ToolModel(id: 'print-layout', name: 'Print Layout',      category: 'Print Tools', icon: Icons.photo_size_select_large_rounded, color: kIndigo, description: 'Arrange image on A4/Letter/Legal', route: AppConstants.routePrintLayout),
+    ToolModel(id: 'passport-sht', name: 'Passport Sheet',    category: 'Print Tools', icon: Icons.portrait_rounded,     color: kBlue,    description: '2/4/6/8 passport photos on A4 sheet',     route: AppConstants.routePassportSheet),
+    ToolModel(id: 'multi-copy',   name: 'Multiple Copies',   category: 'Print Tools', icon: Icons.copy_all_rounded,     color: kGreen,   description: 'Tile any image multiple times on a page', route: AppConstants.routeMultipleCopy),
     // QR & Barcode
     ToolModel(id: 'qr-gen',       name: 'QR Generator',      category: 'QR & Barcode', icon: Icons.qr_code,             color: kPurple,  description: 'Generate QR codes',    route: AppConstants.routeQrTools),
     ToolModel(id: 'barcode-gen',  name: 'Barcode Generator',  category: 'QR & Barcode', icon: Icons.barcode_reader,      color: kIndigoDk, description: 'Generate barcodes',   route: AppConstants.routeQrTools),
@@ -59,7 +69,7 @@ class AppProvider extends ChangeNotifier {
     ToolModel(id: 'aadhaar',      name: 'Aadhaar Tools',     category: 'Aadhaar Tools', icon: Icons.credit_card,         color: kOrange,  description: 'Aadhaar document tools',   route: AppConstants.routeAadhaar),
     // PAN
     ToolModel(id: 'pan',          name: 'PAN Tools',          category: 'PAN Tools', icon: Icons.payment,                color: kCyan,    description: 'PAN card tools',           route: AppConstants.routePan),
-    // Print
+    // Print (hub entry — navigates to PrintScreen)
     ToolModel(id: 'print',        name: 'Print Tools',        category: 'Print Tools', icon: Icons.print,                color: kIndigo,  description: 'Printing utilities',       route: AppConstants.routePrint),
     // Utilities
     ToolModel(id: 'calculator',   name: 'Calculator',         category: 'Utilities', icon: Icons.calculate,              color: kSlate,   description: 'Basic calculator',         route: AppConstants.routeUtilities),
@@ -81,7 +91,7 @@ class AppProvider extends ChangeNotifier {
     CategoryModel(id: 'advanced',  name: 'Advanced Photo Tools', icon: Icons.auto_awesome,           color: kPurple, gradient: [kPurple, kPurpleDk],   count: 10, route: AppConstants.routeAdvancedPhotoTools),
     CategoryModel(id: 'aadhaar',   name: 'Aadhaar Tools',    icon: Icons.credit_card,            color: kOrange, gradient: [kOrange, kOrangeDk],  count: 3,  route: AppConstants.routeAadhaar),
     CategoryModel(id: 'pan',       name: 'PAN Tools',        icon: Icons.payment,                color: kCyan,   gradient: [kCyan, kCyanDk],     count: 3,  route: AppConstants.routePan),
-    CategoryModel(id: 'pdf',       name: 'PDF Tools',        icon: Icons.picture_as_pdf,         color: kRed,    gradient: [kRed, kRedDk],       count: 6,  route: AppConstants.routePdfTools),
+    CategoryModel(id: 'pdf',       name: 'PDF Tools',        icon: Icons.picture_as_pdf,         color: kRed,    gradient: [kRed, kRedDk],       count: 9,  route: AppConstants.routePdfTools),
     CategoryModel(id: 'qr',        name: 'QR & Barcode',     icon: Icons.qr_code_scanner,        color: kPurple, gradient: [kPurple, kPurpleDk], count: 4,  route: AppConstants.routeQrTools),
     CategoryModel(id: 'signature', name: 'Signature Tools',  icon: Icons.draw,                   color: kPink,   gradient: [kPink, kPinkDk],     count: 2,  route: AppConstants.routeSignature),
     CategoryModel(id: 'print',     name: 'Print Tools',      icon: Icons.print,                  color: kIndigo, gradient: [kIndigo, kIndigoDk], count: 3,  route: AppConstants.routePrint),

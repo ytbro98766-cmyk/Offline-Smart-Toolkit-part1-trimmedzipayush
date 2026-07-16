@@ -48,13 +48,29 @@ import 'screens/advanced_photo_tools/image_comparison_screen.dart';
 import 'screens/advanced_photo_tools/duplicate_image_screen.dart';
 import 'screens/advanced_photo_tools/image_information_screen.dart';
 
-// Screens — other categories (placeholders for upcoming modules)
+// Screens — PDF Tools (individual)
 import 'screens/pdf_tools/pdf_tools_screen.dart';
+import 'screens/pdf_tools/pdf_merge_screen.dart';
+import 'screens/pdf_tools/pdf_split_screen.dart';
+import 'screens/pdf_tools/pdf_compress_screen.dart';
+import 'screens/pdf_tools/pdf_rotate_screen.dart';
+import 'screens/pdf_tools/pdf_extract_screen.dart';
+import 'screens/pdf_tools/pdf_delete_pages_screen.dart';
+import 'screens/pdf_tools/image_to_pdf_screen.dart';
+import 'screens/pdf_tools/pdf_to_image_screen.dart';
+import 'screens/pdf_tools/pdf_information_screen.dart';
+
+// Screens — Print Tools (individual)
+import 'screens/print/print_screen.dart';
+import 'screens/print/print_layout_screen.dart';
+import 'screens/print/passport_sheet_screen.dart';
+import 'screens/print/multiple_copy_screen.dart';
+
+// Screens — other categories
 import 'screens/qr_tools/qr_tools_screen.dart';
 import 'screens/signature/signature_screen.dart';
 import 'screens/aadhaar/aadhaar_screen.dart';
 import 'screens/pan/pan_screen.dart';
-import 'screens/print/print_screen.dart';
 import 'screens/utilities/utilities_screen.dart';
 
 // Screens — Document Tools
@@ -143,13 +159,29 @@ class CscSmartToolkitApp extends StatelessWidget {
         AppConstants.routeDuplicateFinder:    (_) => const DuplicateImageScreen(),
         AppConstants.routeImageInfo:          (_) => const ImageInformationScreen(),
 
-        // ── Other Categories (upcoming modules) ───────────────────────────
-        AppConstants.routePdfTools:  (_) => const PdfToolsScreen(),
+        // ── PDF Tools ─────────────────────────────────────────────────────
+        AppConstants.routePdfTools:       (_) => const PdfToolsScreen(),
+        AppConstants.routePdfMerge:       (_) => const PdfMergeScreen(),
+        AppConstants.routePdfSplit:       (_) => const PdfSplitScreen(),
+        AppConstants.routePdfCompress:    (_) => const PdfCompressScreen(),
+        AppConstants.routePdfRotate:      (_) => const PdfRotateScreen(),
+        AppConstants.routePdfExtract:     (_) => const PdfExtractScreen(),
+        AppConstants.routePdfDeletePages: (_) => const PdfDeletePagesScreen(),
+        AppConstants.routeImageToPdf:     (_) => const ImageToPdfScreen(),
+        AppConstants.routePdfToImage:     (_) => const PdfToImageScreen(),
+        AppConstants.routePdfInfo:        (_) => const PdfInformationScreen(),
+
+        // ── Print Tools ───────────────────────────────────────────────────
+        AppConstants.routePrint:          (_) => const PrintScreen(),
+        AppConstants.routePrintLayout:    (_) => const PrintLayoutScreen(),
+        AppConstants.routePassportSheet:  (_) => const PassportSheetScreen(),
+        AppConstants.routeMultipleCopy:   (_) => const MultipleCopyScreen(),
+
+        // ── Other Categories ──────────────────────────────────────────────
         AppConstants.routeQrTools:   (_) => const QrToolsScreen(),
         AppConstants.routeSignature: (_) => const SignatureScreen(),
         AppConstants.routeAadhaar:   (_) => const AadhaarScreen(),
         AppConstants.routePan:       (_) => const PanScreen(),
-        AppConstants.routePrint:     (_) => const PrintScreen(),
         AppConstants.routeUtilities: (_) => const UtilitiesScreen(),
 
         // ── Document Tools ────────────────────────────────────────────────

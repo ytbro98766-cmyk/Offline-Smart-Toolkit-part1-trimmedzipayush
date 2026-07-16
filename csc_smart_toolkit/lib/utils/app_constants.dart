@@ -87,6 +87,22 @@ class AppConstants {
   static const String routePrint       = '/print';
   static const String routeUtilities   = '/utilities';
 
+  // PDF Tools — individual screens
+  static const String routePdfMerge        = '/pdf/merge';
+  static const String routePdfSplit        = '/pdf/split';
+  static const String routePdfCompress     = '/pdf/compress';
+  static const String routePdfRotate       = '/pdf/rotate';
+  static const String routePdfExtract      = '/pdf/extract';
+  static const String routePdfDeletePages  = '/pdf/delete-pages';
+  static const String routeImageToPdf      = '/pdf/image-to-pdf';
+  static const String routePdfToImage      = '/pdf/to-image';
+  static const String routePdfInfo         = '/pdf/info';
+
+  // Print Tools — individual screens
+  static const String routePrintLayout     = '/print/layout';
+  static const String routePassportSheet   = '/print/passport-sheet';
+  static const String routeMultipleCopy    = '/print/multiple-copy';
+
   // Document Tools
   static const String routeDocumentTools      = '/document-tools';
   static const String routeDocAadhaar         = '/document-tools/aadhaar';

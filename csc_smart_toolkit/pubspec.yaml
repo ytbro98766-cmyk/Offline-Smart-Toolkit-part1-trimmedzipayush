@@ -43,6 +43,9 @@ dependencies:
   # Open files / share
   open_filex: ^4.3.4
 
+  # File picker (for PDF selection)
+  file_picker: ^8.0.0
+
   # AI / ONNX Runtime (models loaded lazily; graceful fallback when model files absent)
   onnxruntime: ^1.4.0
 
