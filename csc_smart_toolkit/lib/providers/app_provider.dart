@@ -33,6 +33,8 @@ class AppProvider extends ChangeNotifier {
     ToolModel(id: 'blue-bg',      name: 'Blue Background',   category: 'Photo Tools', icon: Icons.rectangle,              color: kBlue,    description: 'Add blue background',           route: AppConstants.routeBlueBg),
     ToolModel(id: 'red-bg',       name: 'Red Background',    category: 'Photo Tools', icon: Icons.rectangle,              color: kRed,     description: 'Add red background',            route: AppConstants.routeRedBg),
     ToolModel(id: 'transparent',  name: 'Transparent PNG',   category: 'Photo Tools', icon: Icons.image_not_supported,    color: kPurple,  description: 'Export as transparent PNG',     route: AppConstants.routeTransparent),
+    ToolModel(id: 'face-restore', name: 'Face Restore (AI)', category: 'Photo Tools', icon: Icons.face_retouching_natural, color: kIndigo,  description: 'Restore faces with GFPGAN AI', route: AppConstants.routeFaceRestore),
+    ToolModel(id: 'ocr',          name: 'OCR Text Extractor', category: 'Photo Tools', icon: Icons.document_scanner,       color: kBlue,    description: 'Extract text from images (PaddleOCR)', route: AppConstants.routeOcr),
     // Advanced Photo Tools — 10
     ToolModel(id: 'adv-enhance',  name: 'Advanced Enhance',    category: 'Advanced Photo Tools', icon: Icons.auto_awesome,            color: kPurple,  description: 'AI-ready enhancement with 15 controls', route: AppConstants.routeAdvancedEnhance),
     ToolModel(id: 'batch-proc',   name: 'Batch Processing',    category: 'Advanced Photo Tools', icon: Icons.photo_library,           color: kBlue,    description: 'Process multiple images in a queue',    route: AppConstants.routeBatchProcessing),
@@ -44,37 +46,47 @@ class AppProvider extends ChangeNotifier {
     ToolModel(id: 'img-compare',  name: 'Image Comparison',    category: 'Advanced Photo Tools', icon: Icons.compare,                 color: kIndigo,  description: 'Slider before/after comparison',        route: AppConstants.routeImageComparison),
     ToolModel(id: 'dup-finder',   name: 'Duplicate Finder',    category: 'Advanced Photo Tools', icon: Icons.content_copy,            color: kPink,    description: 'Detect & remove duplicate images',      route: AppConstants.routeDuplicateFinder),
     ToolModel(id: 'img-info',     name: 'Image Information',   category: 'Advanced Photo Tools', icon: Icons.image_search,            color: kSlate,   description: 'Full technical details of any image',   route: AppConstants.routeImageInfo),
-    // PDF Tools
-    ToolModel(id: 'pdf-merge',    name: 'PDF Merge',         category: 'PDF Tools', icon: Icons.merge_type,             color: kRed,     description: 'Merge multiple PDFs',  route: '/pdf/merge'),
-    ToolModel(id: 'pdf-compress', name: 'PDF Compress',      category: 'PDF Tools', icon: Icons.compress,               color: kAmber,   description: 'Compress PDF files',   route: '/pdf/compress'),
-    ToolModel(id: 'pdf-split',    name: 'PDF Split',         category: 'PDF Tools', icon: Icons.content_cut,            color: kOrange,  description: 'Split PDF pages',      route: '/pdf/split'),
+    // PDF Tools (individual routes redirect to category screen until implemented)
+    ToolModel(id: 'pdf-merge',    name: 'PDF Merge',         category: 'PDF Tools', icon: Icons.merge_type,             color: kRed,     description: 'Merge multiple PDFs',  route: AppConstants.routePdfTools),
+    ToolModel(id: 'pdf-compress', name: 'PDF Compress',      category: 'PDF Tools', icon: Icons.compress,               color: kAmber,   description: 'Compress PDF files',   route: AppConstants.routePdfTools),
+    ToolModel(id: 'pdf-split',    name: 'PDF Split',         category: 'PDF Tools', icon: Icons.content_cut,            color: kOrange,  description: 'Split PDF pages',      route: AppConstants.routePdfTools),
     // QR & Barcode
-    ToolModel(id: 'qr-gen',       name: 'QR Generator',     category: 'QR & Barcode', icon: Icons.qr_code,              color: kPurple,  description: 'Generate QR codes',    route: '/qr/generate'),
-    ToolModel(id: 'barcode-gen',  name: 'Barcode Generator', category: 'QR & Barcode', icon: Icons.barcode_reader,       color: kIndigoDk, description: 'Generate barcodes',   route: '/qr/barcode'),
+    ToolModel(id: 'qr-gen',       name: 'QR Generator',      category: 'QR & Barcode', icon: Icons.qr_code,             color: kPurple,  description: 'Generate QR codes',    route: AppConstants.routeQrTools),
+    ToolModel(id: 'barcode-gen',  name: 'Barcode Generator',  category: 'QR & Barcode', icon: Icons.barcode_reader,      color: kIndigoDk, description: 'Generate barcodes',   route: AppConstants.routeQrTools),
     // Signature
-    ToolModel(id: 'signature',    name: 'Signature Tool',    category: 'Signature Tools', icon: Icons.draw,              color: kPink,    description: 'Create digital signatures', route: '/signature'),
+    ToolModel(id: 'signature',    name: 'Signature Tool',    category: 'Signature Tools', icon: Icons.draw,              color: kPink,    description: 'Create digital signatures', route: AppConstants.routeSignature),
     // Aadhaar
-    ToolModel(id: 'aadhaar',      name: 'Aadhaar Tools',    category: 'Aadhaar Tools', icon: Icons.credit_card,          color: kOrange,  description: 'Aadhaar document tools',   route: '/aadhaar'),
+    ToolModel(id: 'aadhaar',      name: 'Aadhaar Tools',     category: 'Aadhaar Tools', icon: Icons.credit_card,         color: kOrange,  description: 'Aadhaar document tools',   route: AppConstants.routeAadhaar),
     // PAN
-    ToolModel(id: 'pan',          name: 'PAN Tools',         category: 'PAN Tools', icon: Icons.payment,                 color: kCyan,    description: 'PAN card tools',           route: '/pan'),
+    ToolModel(id: 'pan',          name: 'PAN Tools',          category: 'PAN Tools', icon: Icons.payment,                color: kCyan,    description: 'PAN card tools',           route: AppConstants.routePan),
     // Print
-    ToolModel(id: 'print',        name: 'Print Tools',       category: 'Print Tools', icon: Icons.print,                 color: kIndigo,  description: 'Printing utilities',       route: '/print'),
+    ToolModel(id: 'print',        name: 'Print Tools',        category: 'Print Tools', icon: Icons.print,                color: kIndigo,  description: 'Printing utilities',       route: AppConstants.routePrint),
     // Utilities
-    ToolModel(id: 'calculator',   name: 'Calculator',        category: 'Utilities', icon: Icons.calculate,               color: kSlate,   description: 'Basic calculator',         route: '/util/calc'),
-    ToolModel(id: 'unit-conv',    name: 'Unit Converter',    category: 'Utilities', icon: Icons.swap_horiz,              color: kSlateDk, description: 'Convert units',            route: '/util/units'),
+    ToolModel(id: 'calculator',   name: 'Calculator',         category: 'Utilities', icon: Icons.calculate,              color: kSlate,   description: 'Basic calculator',         route: AppConstants.routeUtilities),
+    ToolModel(id: 'unit-conv',    name: 'Unit Converter',     category: 'Utilities', icon: Icons.swap_horiz,             color: kSlateDk, description: 'Convert units',            route: AppConstants.routeUtilities),
+    // Document Tools — 8 tools
+    ToolModel(id: 'doc-aadhaar',  name: 'Aadhaar Tools',      category: 'Document Tools', icon: Icons.credit_card,        color: kOrange,  description: 'Crop, layout & print Aadhaar cards',  route: AppConstants.routeDocAadhaar),
+    ToolModel(id: 'doc-pan',      name: 'PAN Card Tools',      category: 'Document Tools', icon: Icons.payment,            color: kCyan,    description: 'Crop, print-layout PAN card copies',  route: AppConstants.routeDocPan),
+    ToolModel(id: 'doc-voter',    name: 'Voter ID Tools',      category: 'Document Tools', icon: Icons.how_to_vote,        color: kGreen,   description: 'Front/Back crop & print ready',       route: AppConstants.routeDocVoterId),
+    ToolModel(id: 'doc-driving',  name: 'Driving License',     category: 'Document Tools', icon: Icons.drive_eta,          color: kBlue,    description: 'Front/Back detection & print',        route: AppConstants.routeDocDrivingLicense),
+    ToolModel(id: 'doc-passport', name: 'Passport Tools',      category: 'Document Tools', icon: Icons.book_outlined,      color: kIndigo,  description: 'Passport crop, sizes & PDF export',   route: AppConstants.routeDocPassport),
+    ToolModel(id: 'doc-sig',      name: 'Signature Tools',     category: 'Document Tools', icon: Icons.draw,               color: kPink,    description: 'Remove bg, transparent PNG export',   route: AppConstants.routeDocSignature),
+    ToolModel(id: 'doc-stamp',    name: 'Stamp Maker',         category: 'Document Tools', icon: Icons.verified,           color: kRed,     description: 'Round & square official stamps',      route: AppConstants.routeDocStampMaker),
+    ToolModel(id: 'doc-idcard',   name: 'ID Card Generator',   category: 'Document Tools', icon: Icons.badge_outlined,     color: kPurple,  description: 'Student, Employee & Visitor ID cards', route: AppConstants.routeDocIdCard),
   ];
 
   // ── All Categories ──────────────────────────────────────────────────────────
   static final List<CategoryModel> allCategories = [
     CategoryModel(id: 'photo',     name: 'Photo Tools',          icon: Icons.photo_library,          color: kGreen,  gradient: [kGreen, kGreenDk],     count: 16, route: AppConstants.routePhotoTools),
     CategoryModel(id: 'advanced',  name: 'Advanced Photo Tools', icon: Icons.auto_awesome,           color: kPurple, gradient: [kPurple, kPurpleDk],   count: 10, route: AppConstants.routeAdvancedPhotoTools),
-    CategoryModel(id: 'aadhaar',   name: 'Aadhaar Tools',    icon: Icons.credit_card,            color: kOrange, gradient: [kOrange, kOrangeDk],  count: 3,  route: '/aadhaar'),
-    CategoryModel(id: 'pan',       name: 'PAN Tools',        icon: Icons.payment,                color: kCyan,   gradient: [kCyan, kCyanDk],     count: 3,  route: '/pan'),
-    CategoryModel(id: 'pdf',       name: 'PDF Tools',        icon: Icons.picture_as_pdf,         color: kRed,    gradient: [kRed, kRedDk],       count: 6,  route: '/pdf'),
-    CategoryModel(id: 'qr',        name: 'QR & Barcode',     icon: Icons.qr_code_scanner,        color: kPurple, gradient: [kPurple, kPurpleDk], count: 4,  route: '/qr'),
-    CategoryModel(id: 'signature', name: 'Signature Tools',  icon: Icons.draw,                   color: kPink,   gradient: [kPink, kPinkDk],     count: 2,  route: '/signature'),
-    CategoryModel(id: 'print',     name: 'Print Tools',      icon: Icons.print,                  color: kIndigo, gradient: [kIndigo, kIndigoDk], count: 3,  route: '/print'),
-    CategoryModel(id: 'utilities', name: 'Utilities',        icon: Icons.build,                  color: kSlate,  gradient: [kSlate, kSlateDk],   count: 7,  route: '/utilities'),
+    CategoryModel(id: 'aadhaar',   name: 'Aadhaar Tools',    icon: Icons.credit_card,            color: kOrange, gradient: [kOrange, kOrangeDk],  count: 3,  route: AppConstants.routeAadhaar),
+    CategoryModel(id: 'pan',       name: 'PAN Tools',        icon: Icons.payment,                color: kCyan,   gradient: [kCyan, kCyanDk],     count: 3,  route: AppConstants.routePan),
+    CategoryModel(id: 'pdf',       name: 'PDF Tools',        icon: Icons.picture_as_pdf,         color: kRed,    gradient: [kRed, kRedDk],       count: 6,  route: AppConstants.routePdfTools),
+    CategoryModel(id: 'qr',        name: 'QR & Barcode',     icon: Icons.qr_code_scanner,        color: kPurple, gradient: [kPurple, kPurpleDk], count: 4,  route: AppConstants.routeQrTools),
+    CategoryModel(id: 'signature', name: 'Signature Tools',  icon: Icons.draw,                   color: kPink,   gradient: [kPink, kPinkDk],     count: 2,  route: AppConstants.routeSignature),
+    CategoryModel(id: 'print',     name: 'Print Tools',      icon: Icons.print,                  color: kIndigo, gradient: [kIndigo, kIndigoDk], count: 3,  route: AppConstants.routePrint),
+    CategoryModel(id: 'utilities', name: 'Utilities',        icon: Icons.build,                  color: kSlate,  gradient: [kSlate, kSlateDk],   count: 7,  route: AppConstants.routeUtilities),
+    CategoryModel(id: 'documents', name: 'Document Tools',   icon: Icons.description_outlined,   color: kOrange, gradient: [kOrange, kOrangeDk], count: 8,  route: AppConstants.routeDocumentTools),
   ];
 
   AppProvider() {

@@ -36,13 +36,15 @@ class AppConstants {
     'YouTube Thumbnail (1280×720)': [1280, 720],
   };
 
-  // Route names
+  // ── Route names ────────────────────────────────────────────────────────────
   static const String routeSplash       = '/';
   static const String routeDashboard    = '/dashboard';
   static const String routeTools        = '/tools';
   static const String routeFavorites    = '/favorites';
   static const String routeRecent       = '/recent';
   static const String routeSettings     = '/settings';
+
+  // Photo Tools
   static const String routePhotoTools   = '/photo-tools';
   static const String routeBgRemove     = '/photo-tools/bg-remove';
   static const String routePassport     = '/photo-tools/passport';
@@ -60,6 +62,8 @@ class AppConstants {
   static const String routeBlueBg       = '/photo-tools/blue-bg';
   static const String routeRedBg        = '/photo-tools/red-bg';
   static const String routeTransparent  = '/photo-tools/transparent-png';
+  static const String routeFaceRestore  = '/photo-tools/face-restore';
+  static const String routeOcr          = '/photo-tools/ocr';
 
   // Advanced Photo Tools
   static const String routeAdvancedPhotoTools  = '/advanced-photo-tools';
@@ -73,6 +77,26 @@ class AppConstants {
   static const String routeImageComparison     = '/advanced/comparison';
   static const String routeDuplicateFinder     = '/advanced/duplicates';
   static const String routeImageInfo           = '/advanced/info';
+
+  // Other Categories (upcoming modules)
+  static const String routePdfTools    = '/pdf';
+  static const String routeQrTools     = '/qr';
+  static const String routeSignature   = '/signature';
+  static const String routeAadhaar     = '/aadhaar';
+  static const String routePan         = '/pan';
+  static const String routePrint       = '/print';
+  static const String routeUtilities   = '/utilities';
+
+  // Document Tools
+  static const String routeDocumentTools      = '/document-tools';
+  static const String routeDocAadhaar         = '/document-tools/aadhaar';
+  static const String routeDocPan             = '/document-tools/pan';
+  static const String routeDocVoterId         = '/document-tools/voter-id';
+  static const String routeDocDrivingLicense  = '/document-tools/driving-license';
+  static const String routeDocPassport        = '/document-tools/passport';
+  static const String routeDocSignature       = '/document-tools/signature';
+  static const String routeDocStampMaker      = '/document-tools/stamp-maker';
+  static const String routeDocIdCard          = '/document-tools/id-card';
 
   // Default settings
   static const int    defaultDpi               = 300;

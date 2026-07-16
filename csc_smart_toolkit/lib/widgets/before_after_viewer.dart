@@ -120,7 +120,7 @@ class _BeforeAfterViewerState extends State<BeforeAfterViewer>
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: LayoutBuilder(builder: (ctx, constraints) {
-            final totalW = constraints.maxW;
+            final totalW = constraints.maxWidth;
             return GestureDetector(
               onHorizontalDragStart: (_) => setState(() => _dragging = true),
               onHorizontalDragEnd:   (_) => setState(() => _dragging = false),

@@ -43,6 +43,12 @@ dependencies:
   # Open files / share
   open_filex: ^4.3.4
 
+  # AI / ONNX Runtime (models loaded lazily; graceful fallback when model files absent)
+  onnxruntime: ^1.4.0
+
+  # Face Detection — Google ML Kit (bundled, fully offline on Android/iOS)
+  google_mlkit_face_detection: ^0.11.0
+
   # Cupertino Icons
   cupertino_icons: ^1.0.8
 
@@ -55,3 +61,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/models/

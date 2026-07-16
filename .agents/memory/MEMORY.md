@@ -1,0 +1,3 @@
+- [Flutter project setup](flutter-setup.md) — primary project is csc_smart_toolkit/; ignore Offline-Smart-Toolkit/ (Expo/React Native)
+- [ONNX placeholder pattern](onnx-pattern.md) — AI packages added but models absent; ModelManager.isModelAvailable() always false → classical fallback
+- [Document Tools module](document-tools.md) — 8 fully implemented offline document tool screens under screens/document_tools/
